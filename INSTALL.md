@@ -19,7 +19,7 @@ All entries use a dedicated shared agent store (`STASH_AGENTS_DIR`, default `~/.
 
 ### 2. Install `stash-ctx` and the skill
 
-1. **Install the `stash-ctx` wrapper:** Copy `stash-ctx` from the same directory as this file—or fetch it from `https://raw.githubusercontent.com/vrypan/stash-context/main/stash-ctx`—to an executable directory on `PATH` (e.g., `~/.local/bin/stash-ctx`) with mode `0755`. Warn the user if the chosen directory is not currently on `PATH`.
+1. **Install the `stash-ctx` wrapper:** First check if `stash-ctx` is already on `PATH` (`command -v stash-ctx`, e.g. from Homebrew); if so, skip this step. Otherwise, copy `stash-ctx` from the same directory as this file—or fetch it from `https://raw.githubusercontent.com/vrypan/stash-context/main/stash-ctx`—to an executable directory on `PATH` (e.g., `~/.local/bin/stash-ctx`) with mode `0755`. Warn the user if the chosen directory is not currently on `PATH`.
    - `stash-ctx` pins `STASH_DIR` to `${STASH_AGENTS_DIR:-$HOME/.local/share/stash-agents}` and delegates to `stash`, keeping agent commands prefix-matchable for tool auto-approval without ever touching `~/.stash`.
 2. **Install `SKILL.md`:** Get `SKILL.md` from the same directory as this file, or fetch it from:
    `https://raw.githubusercontent.com/vrypan/stash-context/main/SKILL.md`
@@ -34,7 +34,7 @@ Ask the user whether they also want **automatic pre-compaction transcript stashi
 
 If they say **yes**:
 
-1. **Install the helper script:** Copy `stash-transcript` from the same directory as this file—or fetch it from `https://raw.githubusercontent.com/vrypan/stash-context/main/stash-transcript`—to an executable directory on `PATH` (e.g., `~/.local/bin/stash-transcript`) with mode `0755`. Warn the user if the chosen directory is not currently on `PATH`.
+1. **Install the helper script:** First check if `stash-transcript` is already on `PATH` (`command -v stash-transcript`, e.g. from Homebrew); if so, skip this step. Otherwise, copy `stash-transcript` from the same directory as this file—or fetch it from `https://raw.githubusercontent.com/vrypan/stash-context/main/stash-transcript`—to an executable directory on `PATH` (e.g., `~/.local/bin/stash-transcript`) with mode `0755`. Warn the user if the chosen directory is not currently on `PATH`.
 2. **Wire the hook (if supported by your harness):**
    - Check whether your harness supports a pre-compaction / pre-compression hook (for example, `PreCompact` in Claude Code's `~/.claude/settings.json` or Codex's `~/.codex/hooks.json`, or `PreCompress` in Gemini CLI's `~/.gemini/settings.json`).
    - If supported, **merge** a hook command invoking:

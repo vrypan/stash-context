@@ -12,7 +12,23 @@ Everything is stored in a dedicated shared agent store (`~/.local/share/stash-ag
 
 ## Install
 
-### Skill & scripts
+### Homebrew (recommended)
+
+Installs `stash-context-tui`, `stash-ctx`, `stash-transcript`, `stash`, and `jq`, plus `SKILL.md` and `INSTALL.md` under `$(brew --prefix)/share/stash-context/`:
+
+```bash
+brew install vrypan/tap/stash-context
+```
+
+Then wire the skill (and optional pre-compaction hook) into your coding agent by pasting:
+
+> Read `$(brew --prefix)/share/stash-context/INSTALL.md` and install `stash-context` for this harness.
+
+### Pre-built binaries
+
+Download from [GitHub Releases](https://github.com/vrypan/stash-context/releases).
+
+### Skill & scripts only (via your agent)
 
 Instead of a harness-specific install script, let your agent install it using [INSTALL.md](INSTALL.md). Paste this into any coding agent:
 
@@ -22,7 +38,7 @@ Instead of a harness-specific install script, let your agent install it using [I
 
 The agent will install the `stash-ctx` wrapper on `PATH`, place `SKILL.md` in its native skills directory, optionally install `stash-transcript` and wire a pre-compaction hook if supported, and run an isolated smoke test.
 
-### `stash-context-tui` (from source)
+### From source (requires Zig 0.17.0+)
 
 ```bash
 zig build -Doptimize=ReleaseSmall
